@@ -1,0 +1,81 @@
+#User Registeration
+
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"Mia",
+    "password": "password@123",
+    "email": "mia@gmail.com",
+    "phone": "9876843211",
+    "role":"recruiter"
+}
+
+### Login
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username": "Mia",
+    "password": "password@123"
+}
+
+### Create JobSeeker Profile
+POST http://127.0.0.1:8000/jobseeker/profile/
+Content-Type: application/json
+Authorization: Token 1bf831284b7ab7508ff7ecc361ebd27a29d035f9
+
+{
+    "location": "Kerala",
+    "education": "B.Tech Computer Science",
+    "skills": "Python, Django, SQL, REST API",
+    "experience": "Fresher"
+}
+
+### Retrieve JobSeeker Profile
+GET http://127.0.0.1:8000/jobseeker/profile/detail/
+Authorization: Token 1bf831284b7ab7508ff7ecc361ebd27a29d035f9
+
+### Update JobSeeker Profile
+PATCH http://127.0.0.1:8000/jobseeker/profile/detail/
+Content-Type: application/json
+Authorization: Token 1bf831284b7ab7508ff7ecc361ebd27a29d035f9
+
+{
+    "skills": "Python, Django, DRF, SQL"
+}
+
+### Recruiter Login
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username": "Mia",
+    "password": "password@123"
+}
+
+### Create Recruiter Profile
+POST http://127.0.0.1:8000/recruiter/profile/
+Content-Type: application/json
+Authorization: Token 43cc4817112cbe70c45fd58ea4dc92602bffb2d0
+
+{
+    "company_name": "Google",
+    "designation": "HR Manager",
+    "location": "Bangalore"
+}
+
+### Get Recruiter Profile
+GET http://127.0.0.1:8000/recruiter/profile/detail/
+Authorization: Token 43cc4817112cbe70c45fd58ea4dc92602bffb2d0
+
+
+### Update Recruiter Profile
+PATCH http://127.0.0.1:8000/recruiter/profile/detail/
+Content-Type: application/json
+Authorization: Token 43cc4817112cbe70c45fd58ea4dc92602bffb2d0
+
+{
+    "designation": "Senior HR Manager"
+}
